@@ -29,69 +29,69 @@ export default function DashboardPage() {
   return (
     <>
       <Navbar />
-      <main class={styles.main}>
-        <div class={styles.container}>
-          <div class={styles.header}>
-            <h1 class={styles.title}>Employer Dashboard</h1>
+      <main className={styles.main}>
+        <div className={styles.container}>
+          <div className={styles.header}>
+            <h1 className={styles.title}>Employer Dashboard</h1>
             <Button>Post a Job</Button>
           </div>
 
           {/* Stats Cards */}
-          <div class={styles.statsGrid}>
+          <div className={styles.statsGrid}>
             <Card padding="lg">
-              <div class={styles.statCard}>
-                <span class={styles.statIcon}>📄</span>
-                <div class={styles.statContent}>
-                  <span class={styles.statValue}>{mockPostedJobs.length}</span>
-                  <span class={styles.statLabel}>Active Jobs</span>
+              <div className={styles.statCard}>
+                <span className={styles.statIcon}>📄</span>
+                <div className={styles.statContent}>
+                  <span className={styles.statValue}>{mockPostedJobs.length}</span>
+                  <span className={styles.statLabel}>Active Jobs</span>
                 </div>
               </div>
             </Card>
             <Card padding="lg">
-              <div class={styles.statCard}>
-                <span class={styles.statIcon}>📨</span>
-                <div class={styles.statContent}>
-                  <span class={styles.statValue}>156</span>
-                  <span class={styles.statLabel}>Total Applications</span>
+              <div className={styles.statCard}>
+                <span className={styles.statIcon}>📨</span>
+                <div className={styles.statContent}>
+                  <span className={styles.statValue}>156</span>
+                  <span className={styles.statLabel}>Total Applications</span>
                 </div>
               </div>
             </Card>
             <Card padding="lg">
-              <div class={styles.statCard}>
-                <span class={styles.statIcon}>👁️</span>
-                <div class={styles.statContent}>
-                  <span class={styles.statValue}>2,973</span>
-                  <span class={styles.statLabel}>Total Views</span>
+              <div className={styles.statCard}>
+                <span className={styles.statIcon}>👁️</span>
+                <div className={styles.statContent}>
+                  <span className={styles.statValue}>2,973</span>
+                  <span className={styles.statLabel}>Total Views</span>
                 </div>
               </div>
             </Card>
             <Card padding="lg">
-              <div class={styles.statCard}>
-                <span class={styles.statIcon}>⭐</span>
-                <div class={styles.statContent}>
-                  <span class={styles.statValue}>48</span>
-                  <span class={styles.statLabel}>Saved by Candidates</span>
+              <div className={styles.statCard}>
+                <span className={styles.statIcon}>⭐</span>
+                <div className={styles.statContent}>
+                  <span className={styles.statValue}>48</span>
+                  <span className={styles.statLabel}>Saved by Candidates</span>
                 </div>
               </div>
             </Card>
           </div>
 
           {/* Tabs */}
-          <div class={styles.tabs}>
+          <div className={styles.tabs}>
             <button
-              class={`${styles.tab} ${activeTab === 'overview' ? styles.active : ''}`}
+              className={`${styles.tab} ${activeTab === 'overview' ? styles.active : ''}`}
               onClick={() => setActiveTab('overview')}
             >
               Overview
             </button>
             <button
-              class={`${styles.tab} ${activeTab === 'jobs' ? styles.active : ''}`}
+              className={`${styles.tab} ${activeTab === 'jobs' ? styles.active : ''}`}
               onClick={() => setActiveTab('jobs')}
             >
               Posted Jobs
             </button>
             <button
-              class={`${styles.tab} ${activeTab === 'applications' ? styles.active : ''}`}
+              className={`${styles.tab} ${activeTab === 'applications' ? styles.active : ''}`}
               onClick={() => setActiveTab('applications')}
             >
               Applications
@@ -99,13 +99,13 @@ export default function DashboardPage() {
           </div>
 
           {/* Content */}
-          <div class={styles.content}>
+          <div className={styles.content}>
             {activeTab === 'overview' && (
-              <div class={styles.overview}>
+              <div className={styles.overview}>
                 <Card padding="lg">
                   <h3>Recent Applications</h3>
-                  <div class={styles.tableWrapper}>
-                    <table class={styles.table}>
+                  <div className={styles.tableWrapper}>
+                    <table className={styles.table}>
                       <thead>
                         <tr>
                           <th>Candidate</th>
@@ -143,8 +143,8 @@ export default function DashboardPage() {
             {activeTab === 'jobs' && (
               <Card padding="lg">
                 <h3>Posted Jobs</h3>
-                <div class={styles.tableWrapper}>
-                  <table class={styles.table}>
+                <div className={styles.tableWrapper}>
+                  <table className={styles.table}>
                     <thead>
                       <tr>
                         <th>Job Title</th>
@@ -177,8 +177,8 @@ export default function DashboardPage() {
             {activeTab === 'applications' && (
               <Card padding="lg">
                 <h3>All Applications</h3>
-                <div class={styles.tableWrapper}>
-                  <table class={styles.table}>
+                <div className={styles.tableWrapper}>
+                  <table className={styles.table}>
                     <thead>
                       <tr>
                         <th>Candidate</th>

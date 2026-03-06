@@ -65,21 +65,21 @@ export default function JobsPage() {
   return (
     <>
       <Navbar />
-      <main class={styles.main}>
-        <div class={styles.container}>
+      <main className={styles.main}>
+        <div className={styles.container}>
           {/* Header */}
-          <div class={styles.header}>
+          <div className={styles.header}>
             <div>
-              <h1 class={styles.title}>Find your next job</h1>
-              <p class={styles.subtitle}>
+              <h1 className={styles.title}>Find your next job</h1>
+              <p className={styles.subtitle}>
                 {filteredJobs.length} jobs available
               </p>
             </div>
           </div>
 
           {/* Search and Filters */}
-          <div class={styles.searchSection}>
-            <div class={styles.searchBar}>
+          <div className={styles.searchSection}>
+            <div className={styles.searchBar}>
               <Input
                 placeholder="Search jobs, companies, locations..."
                 value={filters.search}
@@ -103,14 +103,14 @@ export default function JobsPage() {
             </Button>
           </div>
 
-          <div class={styles.content}>
+          <div className={styles.content}>
             {/* Filters Sidebar */}
-            <aside class={`${styles.sidebar} ${mobileFiltersOpen ? styles.open : ''}`}>
-              <div class={styles.filterSection}>
-                <h3 class={styles.filterTitle}>Job Type</h3>
-                <div class={styles.filterOptions}>
+            <aside className={`${styles.sidebar} ${mobileFiltersOpen ? styles.open : ''}`}>
+              <div className={styles.filterSection}>
+                <h3 className={styles.filterTitle}>Job Type</h3>
+                <div className={styles.filterOptions}>
                   {jobTypes.map(type => (
-                    <label key={type} class={styles.checkbox}>
+                    <label key={type} className={styles.checkbox}>
                       <input
                         type="checkbox"
                         checked={filters.type.includes(type)}
@@ -121,36 +121,36 @@ export default function JobsPage() {
                           handleFilterChange('type', newTypes);
                         }}
                       />
-                      <span class={styles.checkmark}></span>
+                      <span className={styles.checkmark}></span>
                       {type.replace('-', ' ')}
                     </label>
                   ))}
                 </div>
               </div>
 
-              <div class={styles.filterSection}>
-                <h3 class={styles.filterTitle}>Remote</h3>
-                <div class={styles.filterOptions}>
+              <div className={styles.filterSection}>
+                <h3 className={styles.filterTitle}>Remote</h3>
+                <div className={styles.filterOptions}>
                   {['all', 'remote', 'onsite', 'hybrid'].map(option => (
-                    <label key={option} class={styles.radio}>
+                    <label key={option} className={styles.radio}>
                       <input
                         type="radio"
                         name="remote"
                         checked={filters.remote === option}
                         onChange={() => handleFilterChange('remote', option)}
                       />
-                      <span class={styles.radiomark}></span>
+                      <span className={styles.radiomark}></span>
                       {option === 'all' ? 'All' : option.charAt(0).toUpperCase() + option.slice(1)}
                     </label>
                   ))}
                 </div>
               </div>
 
-              <div class={styles.filterSection}>
-                <h3 class={styles.filterTitle}>Experience</h3>
-                <div class={styles.filterOptions}>
+              <div className={styles.filterSection}>
+                <h3 className={styles.filterTitle}>Experience</h3>
+                <div className={styles.filterOptions}>
                   {experienceLevels.map(level => (
-                    <label key={level} class={styles.checkbox}>
+                    <label key={level} className={styles.checkbox}>
                       <input
                         type="checkbox"
                         checked={filters.experience.includes(level)}
@@ -161,17 +161,17 @@ export default function JobsPage() {
                           handleFilterChange('experience', newExp);
                         }}
                       />
-                      <span class={styles.checkmark}></span>
+                      <span className={styles.checkmark}></span>
                       {level.charAt(0).toUpperCase() + level.slice(1)}
                     </label>
                   ))}
                 </div>
               </div>
 
-              <div class={styles.filterSection}>
-                <h3 class={styles.filterTitle}>Location</h3>
+              <div className={styles.filterSection}>
+                <h3 className={styles.filterTitle}>Location</h3>
                 <select
-                  class={styles.select}
+                  className={styles.select}
                   value={filters.location}
                   onChange={(e) => handleFilterChange('location', e.target.value)}
                 >
@@ -188,11 +188,11 @@ export default function JobsPage() {
             </aside>
 
             {/* Jobs List */}
-            <div class={styles.jobsSection}>
-              <div class={styles.sortBar}>
-                <span class={styles.resultCount}>{filteredJobs.length} jobs</span>
+            <div className={styles.jobsSection}>
+              <div className={styles.sortBar}>
+                <span className={styles.resultCount}>{filteredJobs.length} jobs</span>
                 <select
-                  class={styles.sortSelect}
+                  className={styles.sortSelect}
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                 >
@@ -203,38 +203,38 @@ export default function JobsPage() {
               </div>
 
               {loading ? (
-                <div class={styles.jobsList}>
+                <div className={styles.jobsList}>
                   {[1, 2, 3, 4, 5].map(i => (
                     <SkeletonCard key={i} />
                   ))}
                 </div>
               ) : filteredJobs.length === 0 ? (
-                <div class={styles.emptyState}>
-                  <div class={styles.emptyIcon}>🔍</div>
+                <div className={styles.emptyState}>
+                  <div className={styles.emptyIcon}>🔍</div>
                   <h3>No jobs found</h3>
                   <p>Try adjusting your filters or search terms</p>
                   <Button onClick={clearFilters}>Clear Filters</Button>
                 </div>
               ) : (
-                <div class={styles.jobsList}>
+                <div className={styles.jobsList}>
                   {filteredJobs.map((job) => (
                     <Card key={job.id} variant="interactive" padding="lg" className={styles.jobCard}>
-                      <div class={styles.jobHeader}>
+                      <div className={styles.jobHeader}>
                         <img 
                           src={job.company.logo} 
                           alt={job.company.name}
-                          class={styles.jobLogo}
+                          className={styles.jobLogo}
                         />
-                        <div class={styles.jobInfo}>
+                        <div className={styles.jobInfo}>
                           <Link href={`/jobs/${job.slug}`}>
-                            <h3 class={styles.jobTitle}>{job.title}</h3>
+                            <h3 className={styles.jobTitle}>{job.title}</h3>
                           </Link>
                           <Link href={`/companies/${job.company.slug}`}>
-                            <p class={styles.jobCompany}>{job.company.name}</p>
+                            <p className={styles.jobCompany}>{job.company.name}</p>
                           </Link>
                         </div>
                         <button
-                          class={`${styles.saveBtn} ${savedJobs.includes(job.id) ? styles.saved : ''}`}
+                          className={`${styles.saveBtn} ${savedJobs.includes(job.id) ? styles.saved : ''}`}
                           onClick={() => handleToggleSave(job.id)}
                           aria-label={savedJobs.includes(job.id) ? 'Unsave job' : 'Save job'}
                         >
@@ -244,13 +244,13 @@ export default function JobsPage() {
                         </button>
                       </div>
                       
-                      <div class={styles.jobMeta}>
+                      <div className={styles.jobMeta}>
                         <span>📍 {job.location}</span>
                         <span>💰 {formatSalary(job.salary.min, job.salary.max)}</span>
                         <span>📅 {formatDate(job.postedAt)}</span>
                       </div>
                       
-                      <div class={styles.jobTags}>
+                      <div className={styles.jobTags}>
                         <Badge variant={job.remote as 'remote' | 'onsite' | 'hybrid'} size="sm">
                           {job.remote}
                         </Badge>

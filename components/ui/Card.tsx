@@ -25,7 +25,7 @@ export function Card({
   ].filter(Boolean).join(' ');
 
   return (
-    <div class={classNames} onClick={onClick}>
+    <div className={classNames} onClick={onClick}>
       {children}
     </div>
   );
@@ -39,7 +39,7 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div class={`${styles.header} ${className}`}>
+    <div className={`${styles.header} ${className}`}>
       {children}
     </div>
   );
@@ -53,7 +53,7 @@ export function CardContent({
   className?: string;
 }) {
   return (
-    <div class={`${styles.content} ${className}`}>
+    <div className={`${styles.content} ${className}`}>
       {children}
     </div>
   );
@@ -67,7 +67,7 @@ export function CardFooter({
   className?: string;
 }) {
   return (
-    <div class={`${styles.footer} ${className}`}>
+    <div className={`${styles.footer} ${className}`}>
       {children}
     </div>
   );

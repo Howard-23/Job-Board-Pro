@@ -22,7 +22,7 @@ export function Badge({
   ].filter(Boolean).join(' ');
 
   return (
-    <span class={classNames}>
+    <span className={classNames}>
       {children}
     </span>
   );

@@ -34,8 +34,8 @@ export default function CompanyDetailPage() {
     return (
       <>
         <Navbar />
-        <main class={styles.main}>
-          <div class={styles.notFound}>
+        <main className={styles.main}>
+          <div className={styles.notFound}>
             <h1>Company not found</h1>
             <Link href="/companies">
               <Button>Browse Companies</Button>
@@ -50,14 +50,14 @@ export default function CompanyDetailPage() {
   return (
     <>
       <Navbar />
-      <main class={styles.main}>
-        <div class={styles.container}>
-          <div class={styles.header}>
-            <img src={company.logo} alt={company.name} class={styles.logo} />
-            <div class={styles.headerInfo}>
-              <h1 class={styles.title}>{company.name}</h1>
-              <p class={styles.industry}>{company.industry}</p>
-              <div class={styles.meta}>
+      <main className={styles.main}>
+        <div className={styles.container}>
+          <div className={styles.header}>
+            <img src={company.logo} alt={company.name} className={styles.logo} />
+            <div className={styles.headerInfo}>
+              <h1 className={styles.title}>{company.name}</h1>
+              <p className={styles.industry}>{company.industry}</p>
+              <div className={styles.meta}>
                 <span>📍 {company.location}</span>
                 <span>👥 {company.size} employees</span>
                 <span>📅 Founded {company.founded}</span>
@@ -66,29 +66,29 @@ export default function CompanyDetailPage() {
             <Button variant="secondary">Visit Website</Button>
           </div>
 
-          <div class={styles.content}>
-            <div class={styles.mainContent}>
-              <section class={styles.section}>
+          <div className={styles.content}>
+            <div className={styles.mainContent}>
+              <section className={styles.section}>
                 <h2>About {company.name}</h2>
-                <p class={styles.description}>{company.description}</p>
+                <p className={styles.description}>{company.description}</p>
               </section>
 
-              <section class={styles.section}>
+              <section className={styles.section}>
                 <h2>Open Positions ({jobs.length})</h2>
                 {jobs.length === 0 ? (
-                  <p class={styles.noJobs}>No open positions at the moment.</p>
+                  <p className={styles.noJobs}>No open positions at the moment.</p>
                 ) : (
-                  <div class={styles.jobsList}>
+                  <div className={styles.jobsList}>
                     {jobs.map(job => (
                       <Link key={job.id} href={`/jobs/${job.slug}`}>
-                        <Card variant="interactive" padding="lg" class={styles.jobCard}>
-                          <div class={styles.jobHeader}>
+                        <Card variant="interactive" padding="lg" className={styles.jobCard}>
+                          <div className={styles.jobHeader}>
                             <h3>{job.title}</h3>
                             <Badge variant={job.remote as 'remote' | 'onsite' | 'hybrid'} size="sm">
                               {job.remote}
                             </Badge>
                           </div>
-                          <div class={styles.jobMeta}>
+                          <div className={styles.jobMeta}>
                             <span>📍 {job.location}</span>
                             <span>💰 ${(job.salary.min / 1000).toFixed(0)}K - ${(job.salary.max / 1000).toFixed(0)}K</span>
                             <span>📋 {job.type}</span>
@@ -101,28 +101,28 @@ export default function CompanyDetailPage() {
               </section>
             </div>
 
-            <aside class={styles.sidebar}>
+            <aside className={styles.sidebar}>
               <Card padding="lg">
                 <h3>Company Stats</h3>
-                <div class={styles.stats}>
-                  <div class={styles.stat}>
-                    <span class={styles.statValue}>{company.openPositions}</span>
-                    <span class={styles.statLabel}>Open Positions</span>
+                <div className={styles.stats}>
+                  <div className={styles.stat}>
+                    <span className={styles.statValue}>{company.openPositions}</span>
+                    <span className={styles.statLabel}>Open Positions</span>
                   </div>
-                  <div class={styles.stat}>
-                    <span class={styles.statValue}>{company.size}</span>
-                    <span class={styles.statLabel}>Employees</span>
+                  <div className={styles.stat}>
+                    <span className={styles.statValue}>{company.size}</span>
+                    <span className={styles.statLabel}>Employees</span>
                   </div>
-                  <div class={styles.stat}>
-                    <span class={styles.statValue}>{company.founded}</span>
-                    <span class={styles.statLabel}>Founded</span>
+                  <div className={styles.stat}>
+                    <span className={styles.statValue}>{company.founded}</span>
+                    <span className={styles.statLabel}>Founded</span>
                   </div>
                 </div>
               </Card>
 
               <Card padding="lg">
                 <h3>Benefits</h3>
-                <ul class={styles.benefitsList}>
+                <ul className={styles.benefitsList}>
                   {company.benefits.map((benefit, i) => (
                     <li key={i}>{benefit}</li>
                   ))}

@@ -31,17 +31,17 @@ export default function CompaniesPage() {
   return (
     <>
       <Navbar />
-      <main class={styles.main}>
-        <div class={styles.container}>
-          <div class={styles.header}>
-            <h1 class={styles.title}>Explore companies</h1>
-            <p class={styles.subtitle}>
+      <main className={styles.main}>
+        <div className={styles.container}>
+          <div className={styles.header}>
+            <h1 className={styles.title}>Explore companies</h1>
+            <p className={styles.subtitle}>
               Find your next employer from {allCompanies.length} companies
             </p>
           </div>
 
-          <div class={styles.filters}>
-            <div class={styles.searchBar}>
+          <div className={styles.filters}>
+            <div className={styles.searchBar}>
               <Input
                 placeholder="Search companies..."
                 value={search}
@@ -54,7 +54,7 @@ export default function CompaniesPage() {
               />
             </div>
             <select
-              class={styles.industrySelect}
+              className={styles.industrySelect}
               value={selectedIndustry}
               onChange={(e) => setSelectedIndustry(e.target.value)}
             >
@@ -66,7 +66,7 @@ export default function CompaniesPage() {
           </div>
 
           {filteredCompanies.length === 0 ? (
-            <div class={styles.emptyState}>
+            <div className={styles.emptyState}>
               <h3>No companies found</h3>
               <p>Try adjusting your search or filters</p>
               <Button onClick={() => { setSearch(''); setSelectedIndustry(''); }}>
@@ -74,23 +74,23 @@ export default function CompaniesPage() {
               </Button>
             </div>
           ) : (
-            <div class={styles.grid}>
+            <div className={styles.grid}>
               {filteredCompanies.map(company => (
                 <Link key={company.id} href={`/companies/${company.slug}`}>
-                  <Card variant="interactive" padding="lg" class={styles.companyCard}>
+                  <Card variant="interactive" padding="lg" className={styles.companyCard}>
                     <img 
                       src={company.logo} 
                       alt={company.name}
-                      class={styles.logo}
+                      className={styles.logo}
                     />
-                    <h3 class={styles.companyName}>{company.name}</h3>
-                    <p class={styles.industry}>{company.industry}</p>
-                    <div class={styles.meta}>
+                    <h3 className={styles.companyName}>{company.name}</h3>
+                    <p className={styles.industry}>{company.industry}</p>
+                    <div className={styles.meta}>
                       <span>📍 {company.location}</span>
                       <span>👥 {company.size} employees</span>
                     </div>
-                    <div class={styles.positions}>
-                      <span class={styles.positionCount}>{company.openPositions}</span> open positions
+                    <div className={styles.positions}>
+                      <span className={styles.positionCount}>{company.openPositions}</span> open positions
                     </div>
                   </Card>
                 </Link>

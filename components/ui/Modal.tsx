@@ -40,19 +40,19 @@ export function Modal({
   if (!isOpen) return null;
 
   return (
-    <div class={styles.overlay} onClick={onClose}>
+    <div className={styles.overlay} onClick={onClose}>
       <div 
-        class={`${styles.modal} ${styles[size]}`}
+        className={`${styles.modal} ${styles[size]}`}
         onClick={e => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
       >
         {title && (
-          <div class={styles.header}>
-            <h2 id="modal-title" class={styles.title}>{title}</h2>
+          <div className={styles.header}>
+            <h2 id="modal-title" className={styles.title}>{title}</h2>
             <button 
-              class={styles.closeButton}
+              className={styles.closeButton}
               onClick={onClose}
               aria-label="Close modal"
             >
@@ -62,7 +62,7 @@ export function Modal({
             </button>
           </div>
         )}
-        <div class={styles.content}>
+        <div className={styles.content}>
           {children}
         </div>
       </div>

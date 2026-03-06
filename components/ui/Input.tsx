@@ -18,21 +18,21 @@ export function Input({
   const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
   
   return (
-    <div class={`${styles.wrapper} ${className}`}>
+    <div className={`${styles.wrapper} ${className}`}>
       {label && (
-        <label for={inputId} class={styles.label}>
+        <label htmlFor={inputId} className={styles.label}>
           {label}
         </label>
       )}
-      <div class={`${styles.inputWrapper} ${error ? styles.hasError : ''}`}>
-        {icon && <span class={styles.icon}>{icon}</span>}
+      <div className={`${styles.inputWrapper} ${error ? styles.hasError : ''}`}>
+        {icon && <span className={styles.icon}>{icon}</span>}
         <input
           id={inputId}
-          class={`${styles.input} ${icon ? styles.hasIcon : ''}`}
+          className={`${styles.input} ${icon ? styles.hasIcon : ''}`}
           {...props}
         />
       </div>
-      {error && <span class={styles.error}>{error}</span>}
+      {error && <span className={styles.error}>{error}</span>}
     </div>
   );
 }
@@ -52,18 +52,18 @@ export function Textarea({
   const textareaId = id || `textarea-${Math.random().toString(36).substr(2, 9)}`;
   
   return (
-    <div class={`${styles.wrapper} ${className}`}>
+    <div className={`${styles.wrapper} ${className}`}>
       {label && (
-        <label for={textareaId} class={styles.label}>
+        <label htmlFor={textareaId} className={styles.label}>
           {label}
         </label>
       )}
       <textarea
         id={textareaId}
-        class={`${styles.textarea} ${error ? styles.hasError : ''}`}
+        className={`${styles.textarea} ${error ? styles.hasError : ''}`}
         {...props}
       />
-      {error && <span class={styles.error}>{error}</span>}
+      {error && <span className={styles.error}>{error}</span>}
     </div>
   );
 }

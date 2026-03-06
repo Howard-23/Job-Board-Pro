@@ -72,8 +72,8 @@ export default function JobDetailPage() {
     return (
       <>
         <Navbar />
-        <main class={styles.main}>
-          <div class={styles.notFound}>
+        <main className={styles.main}>
+          <div className={styles.notFound}>
             <h1>Job not found</h1>
             <Link href="/jobs">
               <Button>Browse Jobs</Button>
@@ -88,29 +88,29 @@ export default function JobDetailPage() {
   return (
     <>
       <Navbar />
-      <main class={styles.main}>
-        <div class={styles.container}>
+      <main className={styles.main}>
+        <div className={styles.container}>
           {/* Job Header */}
-          <div class={styles.header}>
-            <div class={styles.headerMain}>
+          <div className={styles.header}>
+            <div className={styles.headerMain}>
               <img 
                 src={job.company.logo} 
                 alt={job.company.name}
-                class={styles.logo}
+                className={styles.logo}
               />
-              <div class={styles.headerInfo}>
-                <h1 class={styles.title}>{job.title}</h1>
-                <Link href={`/companies/${job.company.slug}`} class={styles.companyLink}>
+              <div className={styles.headerInfo}>
+                <h1 className={styles.title}>{job.title}</h1>
+                <Link href={`/companies/${job.company.slug}`} className={styles.companyLink}>
                   {job.company.name}
                 </Link>
-                <div class={styles.meta}>
+                <div className={styles.meta}>
                   <span>📍 {job.location}</span>
                   <span>💰 {formatSalary(job.salary.min, job.salary.max)}</span>
                   <span>📅 Posted {formatDate(job.postedAt)}</span>
                 </div>
               </div>
             </div>
-            <div class={styles.headerActions}>
+            <div className={styles.headerActions}>
               <Button variant="secondary" onClick={handleToggleSave}>
                 {isSaved ? 'Saved' : 'Save Job'}
               </Button>
@@ -120,10 +120,10 @@ export default function JobDetailPage() {
             </div>
           </div>
 
-          <div class={styles.content}>
+          <div className={styles.content}>
             {/* Main Content */}
-            <div class={styles.mainContent}>
-              <div class={styles.tags}>
+            <div className={styles.mainContent}>
+              <div className={styles.tags}>
                 <Badge variant={job.remote as 'remote' | 'onsite' | 'hybrid'}>
                   {job.remote}
                 </Badge>
@@ -131,27 +131,27 @@ export default function JobDetailPage() {
                 <Badge>{job.experience} level</Badge>
               </div>
 
-              <section class={styles.section}>
+              <section className={styles.section}>
                 <h2>About this role</h2>
-                <div class={styles.description}>
+                <div className={styles.description}>
                   {job.description.split('\n').map((line, i) => (
                     <p key={i}>{line}</p>
                   ))}
                 </div>
               </section>
 
-              <section class={styles.section}>
+              <section className={styles.section}>
                 <h2>Requirements</h2>
-                <ul class={styles.list}>
+                <ul className={styles.list}>
                   {job.requirements.map((req, i) => (
                     <li key={i}>{req}</li>
                   ))}
                 </ul>
               </section>
 
-              <section class={styles.section}>
+              <section className={styles.section}>
                 <h2>Benefits</h2>
-                <ul class={styles.list}>
+                <ul className={styles.list}>
                   {job.benefits.map((benefit, i) => (
                     <li key={i}>{benefit}</li>
                   ))}
@@ -160,28 +160,28 @@ export default function JobDetailPage() {
             </div>
 
             {/* Sidebar */}
-            <aside class={styles.sidebar}>
+            <aside className={styles.sidebar}>
               <Card padding="lg">
-                <h3 class={styles.sidebarTitle}>Company</h3>
-                <Link href={`/companies/${job.company.slug}`} class={styles.companyPreview}>
+                <h3 className={styles.sidebarTitle}>Company</h3>
+                <Link href={`/companies/${job.company.slug}`} className={styles.companyPreview}>
                   <img 
                     src={job.company.logo} 
                     alt={job.company.name}
-                    class={styles.companyLogo}
+                    className={styles.companyLogo}
                   />
                   <div>
                     <h4>{job.company.name}</h4>
                     <p>{job.company.industry}</p>
                   </div>
                 </Link>
-                <div class={styles.companyStats}>
+                <div className={styles.companyStats}>
                   <div>
-                    <span class={styles.statValue}>{job.company.size}</span>
-                    <span class={styles.statLabel}>Employees</span>
+                    <span className={styles.statValue}>{job.company.size}</span>
+                    <span className={styles.statLabel}>Employees</span>
                   </div>
                   <div>
-                    <span class={styles.statValue}>{job.company.openPositions}</span>
-                    <span class={styles.statLabel}>Open Jobs</span>
+                    <span className={styles.statValue}>{job.company.openPositions}</span>
+                    <span className={styles.statLabel}>Open Jobs</span>
                   </div>
                 </div>
                 <Link href={`/companies/${job.company.slug}`}>
@@ -193,15 +193,15 @@ export default function JobDetailPage() {
 
           {/* Similar Jobs */}
           {similarJobs.length > 0 && (
-            <section class={styles.similarJobs}>
+            <section className={styles.similarJobs}>
               <h2>Similar Jobs</h2>
-              <div class={styles.similarJobsGrid}>
+              <div className={styles.similarJobsGrid}>
                 {similarJobs.map(similarJob => (
                   <Link key={similarJob.id} href={`/jobs/${similarJob.slug}`}>
                     <Card variant="interactive" padding="lg">
                       <h4>{similarJob.title}</h4>
-                      <p class={styles.similarCompany}>{similarJob.company.name}</p>
-                      <div class={styles.similarMeta}>
+                      <p className={styles.similarCompany}>{similarJob.company.name}</p>
+                      <div className={styles.similarMeta}>
                         <span>{similarJob.location}</span>
                         <span>•</span>
                         <span>{formatSalary(similarJob.salary.min, similarJob.salary.max)}</span>
@@ -223,13 +223,13 @@ export default function JobDetailPage() {
         size="md"
       >
         {applicationSent ? (
-          <div class={styles.successMessage}>
-            <div class={styles.successIcon}>✓</div>
+          <div className={styles.successMessage}>
+            <div className={styles.successIcon}>✓</div>
             <h3>Application Sent!</h3>
             <p>Your application has been submitted successfully.</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmitApplication} class={styles.applyForm}>
+          <form onSubmit={handleSubmitApplication} className={styles.applyForm}>
             <Input
               label="Full Name"
               placeholder="John Doe"
